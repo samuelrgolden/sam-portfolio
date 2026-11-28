@@ -35,3 +35,6 @@ public/draft-*.png
 
 # local editor/agent config
 .claude/
+
+# Sanity Studio from the v1 CMS experiment (its config is in the git stash)
+/studio/
