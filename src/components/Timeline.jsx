@@ -43,7 +43,10 @@ export default function Timeline({ items, detailed = false }) {
             )}
 
             {e.img && (
-              <figure className="tl-photo" style={e.imgRatio ? { aspectRatio: e.imgRatio } : undefined}>
+              <figure
+                className="tl-photo"
+                style={{ ...(e.imgRatio && { aspectRatio: e.imgRatio }), ...(e.imgMax && { maxWidth: e.imgMax }) }}
+              >
                 <img src={e.img} alt={e.imgAlt ?? ""} loading="lazy" />
               </figure>
             )}

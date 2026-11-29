@@ -11,8 +11,9 @@
  *   now       true = filled dot and the black "Now" badge
  *   summary   the one line shown on the home page
  *   img       an optional photo under the entry
- *   imgRatio  that photo's own shape ("1117 / 888"), so it isn't cropped.
+ *   imgRatio  that photo's own shape ("1149 / 926"), so it isn't cropped.
  *             Leave it out to crop to 3:2.
+ *   imgMax    optional narrower width for a tall photo ("18rem")
  *
  * Keep the quotes and the commas. Undo fixes a blank page.
  * ========================================================================== */
@@ -117,7 +118,7 @@ export const EDUCATION = [
     bullets: ["A one-year master's with a graduate teaching appointment."],
     img: "/photos/ms-data-science.webp",
     imgAlt: "Sam Golden standing beside the Data Science @ UO wall at the University of Oregon",
-    imgRatio: "1117 / 888",
+    imgRatio: "1149 / 926",
   },
   {
     id: "bs",
@@ -133,8 +134,10 @@ export const EDUCATION = [
       "GPA 3.5. Honors thesis: Climate and the Oregon Energy Grid, defended May 2026 and published in UO Scholars' Bank.",
       "Three Minute Thesis finalist, presenting to 250+ faculty, students and alumni.",
     ],
-    img: "/photos/3mt-room.webp",
-    imgAlt: "Sam Golden giving his thesis talk in a University of Oregon lecture hall, the Climate and the Oregon Energy Grid slide on screen",
+    img: "/photos/bs-portrait.webp",
+    imgAlt: "Sam Golden smiling in his green University of Oregon graduation gown and gold honors stole",
+    imgRatio: "4 / 5",
+    imgMax: "18rem",
   },
 ];
 
@@ -151,8 +154,8 @@ export const RECOGNITION = {
   title: "Finalist, Three Minute Thesis",
   org: "Clark Honors College, University of Oregon",
   text: "One of eleven finalists from more than 200 eligible honors theses, and the only data science thesis in the competition. I presented the thesis in three minutes and one slide to a room of 250+ people.",
-  img: "/photos/3mt-talk.webp",
-  imgAlt: "Sam Golden presenting at the Three Minute Thesis finals",
+  img: "/photos/3mt-room.webp",
+  imgAlt: "Sam Golden giving his thesis talk in a University of Oregon lecture hall, the Climate and the Oregon Energy Grid slide on screen",
 };
 
 export const SKILLS = [
