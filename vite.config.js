@@ -25,6 +25,7 @@ export default defineConfig({
         "cambio-rules": page("projects/cambio/rules/index.html"),
         "light-pollution": page("projects/light-pollution/index.html"),
         "mer-de-glace": page("projects/mer-de-glace/index.html"),
+        "pairs-trading": page("projects/pairs-trading/index.html"),
       },
     },
   },

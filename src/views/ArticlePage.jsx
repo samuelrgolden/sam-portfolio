@@ -13,18 +13,25 @@ const FACTS = [
   ["result", "Result"],
 ];
 
-/* A paper (or poster) page: the PDF itself under the write-up. Computers get
-   it embedded (scrollable, zoomable); phones, where embedded PDFs scroll badly,
+/* A paper, poster or slide deck under the write-up. Computers get the PDF
+   embedded (scrollable, zoomable); phones, where embedded PDFs scroll badly,
    get its first page as a picture and a button that opens the whole thing.
    Turned on by `pdf:` in the header, plus optional `pdfPreview:` (that
-   picture), `pdfPages:` and `pdfKind: poster` (it says "poster", not "paper"). */
+   picture), `pdfPages:` and `pdfKind:` (paper, poster or slides). */
+const PDF_KINDS = {
+  paper: { name: "paper", unit: "pages", note: (n) => (n ? `${n}-page paper` : null) },
+  poster: { name: "poster", unit: null, note: () => "Research poster" },
+  slides: { name: "presentation", unit: "slides", note: (n) => (n ? `${n}-slide deck` : "Slide deck") },
+};
+
 function Paper({ src, preview, pages, title, kind }) {
+  const { name, unit } = PDF_KINDS[kind];
   return (
-    <section className="paper" id={kind} aria-label={`The ${kind}`}>
+    <section className="paper" id={name} aria-label={`The ${name}`}>
       <div className="paper-head">
         <p className="num">
-          The {kind}
-          {pages ? ` · ${pages} pages` : ""}
+          The {name}
+          {pages && unit ? ` · ${pages} ${unit}` : ""}
         </p>
         <div className="ctas">
           <a className="pill sm" href={src} download>
@@ -38,8 +45,8 @@ function Paper({ src, preview, pages, title, kind }) {
       <iframe className="paper-frame" src={`${src}#view=FitH`} title={`${title} (PDF)`} loading="lazy" />
       {preview && (
         <a className="paper-preview" href={src} target="_blank" rel="noreferrer">
-          <img src={preview} alt={`The ${kind}: ${title}`} loading="lazy" />
-          <span className="pill sm">Open the {kind}</span>
+          <img src={preview} alt={`The ${name}: ${title}`} loading="lazy" />
+          <span className="pill sm">Open the {name}</span>
         </a>
       )}
     </section>
@@ -52,9 +59,8 @@ function Paper({ src, preview, pages, title, kind }) {
 export default function ArticlePage({ article, widgets }) {
   const { meta, html, back, minutes } = article;
   const facts = FACTS.filter(([key]) => meta[key]);
-  const kind = meta.pdfKind === "poster" ? "poster" : "paper";
-  const pdfNote =
-    meta.pdf && (kind === "poster" ? "Research poster" : meta.pdfPages ? `${meta.pdfPages}-page paper` : null);
+  const kind = PDF_KINDS[meta.pdfKind] ? meta.pdfKind : "paper";
+  const pdfNote = meta.pdf ? PDF_KINDS[kind].note(meta.pdfPages) : null;
   const kicker = [meta.label, `${minutes} min read`, pdfNote].filter(Boolean).join(" · ");
 
   // The same object every render: React 19 rewrites innerHTML whenever this
