@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Georgia only has old-style numerals, where 0 reads as a small "o" and 1 as
+   an "I" ("Version o"). This borrows ONLY the digits 0–9 from Times New Roman,
+   which has full-height ones, and puts them first in the display stack. */
+@font-face {
+  font-family: "Display Figures";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Times");
+  unicode-range: U+0030-0039;
+}
+
 /* ==========================================================================
    TOKENS
    --------------------------------------------------------------------------
@@ -18,7 +27,7 @@
   --muted: 0 0% 47%;
   --line: 0 0% 92%;
 
-  --serif: Georgia, "Times New Roman", serif;
+  --serif: "Display Figures", Georgia, "Times New Roman", serif;
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* layout: ALL rem, never px */
@@ -878,12 +887,22 @@ body.is-locked .rail {
   inset: 0;
 }
 
+/* the last word and the arrow never split across lines */
+.card-title .title-end {
+  white-space: nowrap;
+}
+
+/* Tailwind's base styles make every svg a block, which dropped the arrow onto
+   a line of its own under the title. Inline, it sits after the last word,
+   lifted to the middle of the capitals. */
 .card-title svg {
-  width: 0.65rem;
-  height: 0.65rem;
-  margin-left: 0.35rem;
-  vertical-align: 0.12em;
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-left: 0.4rem;
+  vertical-align: 0.08em;
   color: hsl(var(--muted));
+  transition: color 0.25s ease;
 }
 
 .card-text {
@@ -1787,6 +1806,10 @@ body.is-locked .rail {
 
   .card:hover .card-title a {
     text-decoration-color: hsl(var(--ink));
+  }
+
+  .card:hover .card-title svg {
+    color: hsl(var(--ink));
   }
 
   .filter:hover {

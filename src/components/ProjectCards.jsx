@@ -26,6 +26,22 @@ function Media({ p }) {
   );
 }
 
+/* The arrow rides on the title's last word, so a long title can wrap but the
+   arrow never ends up alone on a line of its own. */
+function TitleWithArrow({ title, icon }) {
+  const words = title.split(" ");
+  const last = words.pop();
+  return (
+    <>
+      {words.length > 0 && `${words.join(" ")} `}
+      <span className="title-end">
+        {last}
+        <Icon name={icon} />
+      </span>
+    </>
+  );
+}
+
 export function Card({ p }) {
   const link = p.links?.[0];
   const ext = link && isExternal(link.href) ? { target: "_blank", rel: "noreferrer" } : {};
@@ -40,8 +56,7 @@ export function Card({ p }) {
         <h3 className="card-title display">
           {link ? (
             <a href={link.href} {...ext} aria-label={`${p.title}: ${link.label}`}>
-              {p.title}
-              <Icon name={ext.target ? "arrowUpRight" : "arrowRight"} />
+              <TitleWithArrow title={p.title} icon={ext.target ? "arrowUpRight" : "arrowRight"} />
             </a>
           ) : (
             p.title
