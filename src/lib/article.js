@@ -4,7 +4,10 @@ import { Marked } from "marked";
 
    The top of each file is a short header between two --- lines, one
    `key: value` per line (title, label, intro, hero, heroAlt, tools, date,
-   result, back). Everything under it is ordinary markdown, plus:
+   result, back; optional heroAspect like `2 / 1` for a taller banner than
+   the usual 21 / 9, heroCredit for a photo that isn't Sam's, and pdf,
+   pdfPreview, pdfPages, pdfKind for a paper or poster under the article).
+   Everything under it is ordinary markdown, plus:
 
    - A picture on a line of its own becomes a numbered figure. Its "title"
      is the caption:   ![what the chart shows](/work/x.webp "The caption.")

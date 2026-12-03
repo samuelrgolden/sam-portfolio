@@ -23,6 +23,8 @@ export default defineConfig({
         resume: page("resume/index.html"),
         cambio: page("projects/cambio/index.html"),
         "cambio-rules": page("projects/cambio/rules/index.html"),
+        "light-pollution": page("projects/light-pollution/index.html"),
+        "mer-de-glace": page("projects/mer-de-glace/index.html"),
       },
     },
   },

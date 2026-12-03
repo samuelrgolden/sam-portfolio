@@ -130,10 +130,10 @@ export const PROJECTS = [
     type: "Coursework",
     context: "Contingent valuation · ECON 434",
     summary: "A willingness-to-pay survey on light pollution that I designed and fielded in Qualtrics, analysed with a logit model.",
-    img: "/work/lightpollution.webp",
-    imgAlt: "Title page of the report Light Pollution in Eugene",
-    fit: "contain",
-    links: [],
+    img: "/work/light-pollution-cover.webp",
+    imgAlt: "A streetlamp glowing orange in blue night fog beside dark fir trees",
+    fit: "cover",
+    links: [{ label: "Read the write-up and paper", href: "/projects/light-pollution/" }],
   },
   {
     slug: "ml-from-scratch",
@@ -155,10 +155,10 @@ export const PROJECTS = [
     type: "Coursework",
     context: "Remote sensing · HC 441",
     summary: "Landsat NDSI snow-index imaging of the Mer de Glace glacier from 1990 to 2025, measuring its ice loss.",
-    img: "/work/ndsi.webp",
-    imgAlt: "Landsat NDSI snow-index image of the Mer de Glace glacier",
+    img: "/work/mer-de-glace-cover.webp",
+    imgAlt: "The Mer de Glace in winter, a snow-covered river of ice winding up a valley toward Mont Blanc's peaks, with gondola cabins in the foreground",
     fit: "cover",
-    links: [],
+    links: [{ label: "Read the write-up", href: "/projects/mer-de-glace/" }],
   },
 ];
 

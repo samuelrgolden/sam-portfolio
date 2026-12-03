@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Icon from "../components/Icons.jsx";
 import Reveal from "../components/Reveal.jsx";
 
@@ -12,18 +13,68 @@ const FACTS = [
   ["result", "Result"],
 ];
 
-export default function ArticlePage({ article }) {
+/* A paper (or poster) page: the PDF itself under the write-up. Computers get
+   it embedded (scrollable, zoomable); phones, where embedded PDFs scroll badly,
+   get its first page as a picture and a button that opens the whole thing.
+   Turned on by `pdf:` in the header, plus optional `pdfPreview:` (that
+   picture), `pdfPages:` and `pdfKind: poster` (it says "poster", not "paper"). */
+function Paper({ src, preview, pages, title, kind }) {
+  return (
+    <section className="paper" id={kind} aria-label={`The ${kind}`}>
+      <div className="paper-head">
+        <p className="num">
+          The {kind}
+          {pages ? ` · ${pages} pages` : ""}
+        </p>
+        <div className="ctas">
+          <a className="pill sm" href={src} download>
+            Download PDF
+          </a>
+          <a className="pill sm ghost" href={src} target="_blank" rel="noreferrer">
+            Open in a new tab
+          </a>
+        </div>
+      </div>
+      <iframe className="paper-frame" src={`${src}#view=FitH`} title={`${title} (PDF)`} loading="lazy" />
+      {preview && (
+        <a className="paper-preview" href={src} target="_blank" rel="noreferrer">
+          <img src={preview} alt={`The ${kind}: ${title}`} loading="lazy" />
+          <span className="pill sm">Open the {kind}</span>
+        </a>
+      )}
+    </section>
+  );
+}
+
+/* `widgets` puts live components in the middle of the markdown: a line
+   <div data-widget="slider"></div> in the .md file (with a blank line above
+   and below) is filled with widgets.slider from the page's .jsx file. */
+export default function ArticlePage({ article, widgets }) {
   const { meta, html, back, minutes } = article;
   const facts = FACTS.filter(([key]) => meta[key]);
-  const kicker = [meta.label, `${minutes} min read`].filter(Boolean).join(" · ");
+  const kind = meta.pdfKind === "poster" ? "poster" : "paper";
+  const pdfNote =
+    meta.pdf && (kind === "poster" ? "Research poster" : meta.pdfPages ? `${meta.pdfPages}-page paper` : null);
+  const kicker = [meta.label, `${minutes} min read`, pdfNote].filter(Boolean).join(" · ");
+
+  // The same object every render: React 19 rewrites innerHTML whenever this
+  // object changes, which would swap out the <div data-widget> spots under
+  // the widgets already put into them (they'd vanish from the page).
+  const inner = useMemo(() => ({ __html: html }), [html]);
+  const proseRef = useRef(null);
+  const [slots, setSlots] = useState(widgets ? null : []);
+  useLayoutEffect(() => {
+    if (widgets) setSlots([...proseRef.current.querySelectorAll("[data-widget]")]);
+  }, [html, widgets]);
 
   // The article renders after the browser has already tried to jump to a
-  // #hash, so jump again once it exists.
+  // #hash, so jump again once it (and anything filled in above it) exists.
+  const ready = slots !== null;
   useEffect(() => {
-    if (!window.location.hash) return;
+    if (!ready || !window.location.hash) return;
     const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
     target?.scrollIntoView();
-  }, []);
+  }, [ready]);
 
   return (
     <article className="shell article">
@@ -47,12 +98,23 @@ export default function ArticlePage({ article }) {
       </header>
 
       {meta.hero && (
-        <Reveal delay={140} className="article-hero">
-          <img src={meta.hero} alt={meta.heroAlt ?? ""} />
+        <Reveal as="figure" delay={140} className="article-hero-wrap">
+          <div className="article-hero" style={meta.heroAspect ? { aspectRatio: meta.heroAspect } : undefined}>
+            <img src={meta.hero} alt={meta.heroAlt ?? ""} />
+          </div>
+          {meta.heroCredit && <figcaption className="article-credit">{meta.heroCredit}</figcaption>}
         </Reveal>
       )}
 
-      <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <div ref={proseRef} className="prose" dangerouslySetInnerHTML={inner} />
+      {slots?.map((el, i) => {
+        const widget = widgets?.[el.dataset.widget];
+        return widget ? createPortal(widget, el, `${el.dataset.widget}-${i}`) : null;
+      })}
+
+      {meta.pdf && (
+        <Paper src={meta.pdf} preview={meta.pdfPreview} pages={meta.pdfPages} title={meta.title} kind={kind} />
+      )}
 
       {back && (
         <p className="article-back">
