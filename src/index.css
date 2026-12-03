@@ -1404,6 +1404,316 @@ body.is-locked .rail {
 }
 
 /* ==========================================================================
+   PROJECT WRITE-UPS — one centred column, and EVERYTHING in it is the same
+   width: the header, the photo, the text, the charts, the tables.
+     header   label, title, intro, then a row of quick facts
+     photo    a short banner, cropped from the middle
+     article  h2s carry a small "— 01" number like the home page sections;
+              figures number themselves
+   ========================================================================== */
+.shell.article {
+  --article: 42rem;
+  max-width: calc(var(--article) + 2 * var(--edge));
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.article-head {
+  padding-top: calc(var(--nav-h) + clamp(2.5rem, 6vw, 4.5rem));
+}
+
+.article-title {
+  margin: 1rem 0 0;
+  font-size: clamp(2.5rem, 5.5vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.article-intro {
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: hsl(var(--ink-soft));
+}
+
+.article-facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem 2rem;
+  margin: 2rem 0 0;
+  padding: 1.125rem 0;
+  border-top: 1px solid hsl(var(--line));
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+@media (min-width: 40rem) {
+  .article-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.article-facts dt {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted));
+}
+
+.article-facts dd {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.article-hero {
+  aspect-ratio: 21 / 9;
+  margin-top: 2rem;
+  overflow: hidden;
+  border: 1px solid hsl(var(--line));
+  border-radius: 0.75rem;
+  background: hsl(var(--line));
+}
+
+.article-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.prose {
+  counter-reset: section figure;
+  margin-top: clamp(3rem, 6vw, 4rem);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.prose > * {
+  margin-block: 0;
+}
+
+.prose > * + * {
+  margin-top: 1.15em;
+}
+
+.prose [id] {
+  scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+}
+
+.prose h2 {
+  counter-increment: section;
+  margin-top: 4.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid hsl(var(--line));
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3vw, 2.125rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* "— 01": the same small numbered label the home page sections use */
+.prose h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.85rem;
+  padding-left: 1.875rem;
+  background: linear-gradient(hsl(var(--ink)), hsl(var(--ink))) left center / 1.25rem 1px no-repeat;
+  font: 500 0.6875rem/1 var(--sans);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted));
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose h3 {
+  margin-top: 2.75rem;
+  font-family: var(--serif);
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.prose h2 + * {
+  margin-top: 1rem;
+}
+
+.prose h3 + * {
+  margin-top: 0.6rem;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a:not(.pill) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: hsl(var(--ink) / 0.3);
+  transition: text-decoration-color 0.25s ease;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.45em;
+}
+
+.prose li::marker {
+  color: hsl(var(--muted));
+}
+
+/* figures, tables and the big-number block all get the same air around them.
+   .prose is a plain block, so these margins collapse with their neighbours'
+   (a heading after a chart keeps its own larger space). */
+.prose figure,
+.prose .table-wrap,
+.prose .scale {
+  margin-block: 2.5rem;
+}
+
+.prose figure {
+  counter-increment: figure;
+}
+
+.prose figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid hsl(var(--line));
+  border-radius: 0.625rem;
+}
+
+.prose figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: hsl(var(--muted));
+}
+
+.prose figcaption::before {
+  content: "Figure " counter(figure) ". ";
+  font-weight: 500;
+  color: hsl(var(--ink));
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose th {
+  padding: 0 1rem 0.6rem 0;
+  border-bottom: 1px solid hsl(var(--ink));
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  color: hsl(var(--muted));
+}
+
+.prose td {
+  padding: 0.65rem 1rem 0.65rem 0;
+  border-bottom: 1px solid hsl(var(--line));
+  vertical-align: top;
+}
+
+.prose th:last-child,
+.prose td:last-child {
+  padding-right: 0;
+}
+
+.prose .article-ctas {
+  margin-top: 2rem;
+}
+
+/* Big numbers written out in full, label above number: the length of each
+   string of zeros IS the comparison. */
+.scale {
+  border-top: 1px solid hsl(var(--ink));
+}
+
+.scale-row {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid hsl(var(--line));
+}
+
+.scale-label {
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: hsl(var(--muted));
+}
+
+.scale-num {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--ink-soft));
+  overflow-wrap: anywhere;
+}
+
+.scale-row.is-key .scale-label {
+  color: hsl(var(--ink));
+}
+
+.scale-row.is-key .scale-num {
+  font-weight: 600;
+  color: hsl(var(--ink));
+}
+
+.scale-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.75rem;
+  color: hsl(var(--muted));
+}
+
+.big-num {
+  overflow-wrap: anywhere;
+}
+
+/* a button for something that isn't ready yet: same shape, no action */
+.pill.soon {
+  border-color: hsl(var(--line));
+  color: hsl(var(--muted));
+  cursor: default;
+}
+
+.pill.soon em {
+  font-style: normal;
+  color: hsl(var(--muted) / 0.8);
+}
+
+.article-back {
+  margin: clamp(3.5rem, 7vw, 5rem) 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid hsl(var(--line));
+}
+
+.arrow-link.back svg {
+  rotate: 180deg;
+}
+
+/* ==========================================================================
    HOVER — mouse and trackpad only. Phones get no hover states at all.
    ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
@@ -1426,6 +1736,20 @@ body.is-locked .rail {
 
   .arrow-link.right:hover svg {
     translate: 0.25rem 0;
+  }
+
+  .arrow-link.back:hover svg {
+    translate: -0.25rem 0;
+  }
+
+  .prose a:not(.pill):hover {
+    text-decoration-color: hsl(var(--ink));
+  }
+
+  .pill.soon:hover {
+    scale: 1;
+    background: hsl(var(--white));
+    color: hsl(var(--muted));
   }
 
   .menu .arrow-link:hover {
@@ -1451,6 +1775,10 @@ body.is-locked .rail {
 
   .work-row.has-link:hover .work-go span {
     translate: 0.15rem -0.15rem;
+  }
+
+  .work-row.has-link:hover .work-go span.right {
+    translate: 0.25rem 0;
   }
 
   .card:has(a):hover .card-media img {

@@ -34,7 +34,8 @@ export default function WorkList({ projects }) {
               <p className="work-text">{p.summary}</p>
               {link ? (
                 <p className="work-go" aria-hidden="true">
-                  {domain(link.href)} <span>↗</span>
+                  {ext.target ? domain(link.href) : link.label}{" "}
+                  <span className={ext.target ? "" : "right"}>{ext.target ? "↗" : "→"}</span>
                 </p>
               ) : (
                 p.result && <p className="work-go">{p.result}</p>
